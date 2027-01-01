@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.1234/synthetic-demo-not-a-real-record",
+    "title": [
+      "Synthetic field report"
+    ],
+    "author": [
+      {
+        "given": "Example",
+        "family": "Author"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  }
+}
