@@ -1,0 +1,25 @@
+name: Synthetic evidence checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Synthetic tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Pending fixture
+        run: python -B scripts/audit.py check examples/synthetic-pending.json
+      - name: Declared reviewed fixture (synthetic only)
+        run: python -B scripts/audit.py check examples/synthetic-declared-reviewed.json --require-ready
